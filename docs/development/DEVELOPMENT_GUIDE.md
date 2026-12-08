@@ -8,7 +8,7 @@
 
 ### Setup Development Environment
 
-\\\ash
+```bash
 # Clone repository
 cd D:\Dev\repos\resolume-mcp
 
@@ -17,11 +17,11 @@ uv venv
 
 # Install in development mode
 uv pip install -e ".[dev]"
-\\\
+```
 
 ### Run Tests
 
-\\\ash
+```bash
 # Run all tests
 uv run pytest -v
 
@@ -30,11 +30,11 @@ uv run pytest --cov=src --cov-report=html
 
 # View coverage report
 start htmlcov/index.html  # Windows
-\\\
+```
 
 ### Code Quality
 
-\\\ash
+```bash
 # Check with ruff
 uv run ruff check .
 
@@ -43,7 +43,7 @@ uv run ruff check . --fix
 
 # Format code
 uv run ruff format .
-\\\
+```
 
 ---
 
@@ -52,7 +52,7 @@ uv run ruff format .
 ### 1. Customize resource_manager.py
 
 The portmanteau tool template is in:
-\src/resolume_mcp/tools/resource_manager.py\
+`src/resolume_mcp/tools/resource_manager.py`
 
 Replace the TODO section with your domain logic:
 - File operations
@@ -62,8 +62,8 @@ Replace the TODO section with your domain logic:
 
 ### 2. Add More Portmanteau Tools
 
-Create new tools in \src/resolume_mcp/tools/\:
-\\\python
+Create new tools in `src/resolume_mcp/tools/`:
+```python
 from typing import Literal
 from fastmcp import FastMCP
 
@@ -84,12 +84,12 @@ async def your_tool(
     (Complete docstring here - FastMCP 3.4+ standard)
     '''
     pass
-\\\
+```
 
 ### 3. Add Tests
 
-Create test files in \	ests/tools/\:
-\\\python
+Create test files in `tests/tools/`:
+```python
 import pytest
 
 @pytest.mark.asyncio
@@ -97,13 +97,13 @@ async def test_your_tool():
     from resolume_mcp.tools.your_tool import your_tool
     result = await your_tool('action1')
     assert result['status'] == 'success'
-\\\
+```
 
 ---
 
 ## 📦 Building MCPB Package
 
-\\\ash
+```bash
 # Update version in pyproject.toml
 # Update CHANGELOG.md
 
@@ -112,13 +112,13 @@ async def test_your_tool():
 
 # Test the MCPB package
 # (See MCPB_PACKAGING_STANDARDS.md)
-\\\
+```
 
 ---
 
 ## 🔍 Standards Checking
 
-\\\ash
+```bash
 # Run standards checker
 .\scripts\check-repo-standards.ps1
 
@@ -128,7 +128,7 @@ cat docs/repository-analysis-*.md
 # Apply fixes
 .\scripts\fix-standards.ps1 -DryRun
 .\scripts\fix-standards.ps1
-\\\
+```
 
 ---
 
